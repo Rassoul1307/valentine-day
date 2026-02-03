@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pour Fatou 💝</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            padding: 20px;
+        }
+
+
+
+        .container {
+            background: #ffffff;
+            border-radius: 20px;
+            padding: 40px 30px;
+            text-align: center;
+            box-shadow: 0 0 40px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+            animation: fadeIn 0.8s ease-out;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 30px 20px;
+                max-width: 95%;
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .gif-container {
+            margin-bottom: 30px;
+            width: 100%;
+            max-width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        @media (max-width: 600px) {
+            .gif-container {
+                max-width: 250px;
+            }
+        }
+
+        .gif-container img {
+            width: 100%;
+            height: auto;
+            border-radius: 15px;
+            transition: transform 0.3s ease;
+        }
+
+        .gif-container img:hover {
+            transform: scale(1.05);
+        }
+
+        h1 {
+            color: #000000;
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: -0.5px;
+        }
+
+        @media (max-width: 600px) {
+            h1 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .question {
+            font-size: 1.3rem;
+            color: #333333;
+            margin-bottom: 40px;
+            font-weight: 400;
+            line-height: 1.6;
+        }
+
+        @media (max-width: 600px) {
+            .question {
+                font-size: 1.1rem;
+                margin-bottom: 30px;
+            }
+        }
+
+        .buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            align-items: center;
+            flex-wrap: wrap;
+            min-height: 60px;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+
+        button {
+            border: 2px solid #000000;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            position: relative;
+        }
+
+        @media (max-width: 600px) {
+            button {
+                font-size: 1rem;
+            }
+        }
+
+        #yesBtn {
+            background: #000000;
+            color: #ffffff;
+            padding: 15px 45px;
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+        }
+
+        #yesBtn:active {
+            transform: translateY(-1px);
+        }
+
+        #noBtn {
+            background: #ffffff;
+            color: #000000;
+            padding: 15px 45px;
+        }
+
+        #noBtn:hover {
+            background: #f5f5f5;
+        }
+
+        @media (max-width: 600px) {
+            #yesBtn, #noBtn {
+                padding: 12px 35px;
+            }
+        }
+
+        .success {
+            display: none;
+            animation: successFade 1s ease-out;
+        }
+
+        @keyframes successFade {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .success h2 {
+            color: #000000;
+            font-size: 2.2rem;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 600px) {
+            .success h2 {
+                font-size: 1.8rem;
+            }
+        }
+
+        .success p {
+            font-size: 1.2rem;
+            color: #333333;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 600px) {
+            .success p {
+                font-size: 1rem;
+            }
+        }
+
+        .hearts-success {
+            font-size: 2.5rem;
+            margin-top: 25px;
+            animation: pulse 1.5s infinite;
+            display: block;
+            color: #000000;
+        }
+
+        @media (max-width: 600px) {
+            .hearts-success {
+                font-size: 2rem;
+                margin-top: 20px;
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.1);
+            }
+        }
+
+        .firework {
+            position: fixed;
+            pointer-events: none;
+            z-index: 999;
+            font-size: 20px;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1) rotate(0deg);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0.3) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="question-section" id="questionSection">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/l2QDM9Jnim1YVILXa/giphy.gif" alt="Valentine" id="mainGif">
+            </div>
+            <h1>Ma Babe Fatou</h1>
+            <p class="question" id="questionText">Veux-tu être ma Valentine ? </p>
+            
+            <div class="buttons" id="buttonsContainer">
+                <button id="yesBtn">Oui</button>
+                <button id="noBtn">Non</button>
+            </div>
+        </div>
+
+        <div class="success" id="successSection">
+            <div class="gif-container">
+                <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExYnZndXJueGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4eGZ4JnB0X21hZz1n/l41lH4ADRtAYnGsLe/giphy.gif" alt="Celebration">
+            </div>
+            <h2>Yeayyy ! Je t'aime Fatou ! ❤️</h2>
+            <p>Je savais que tu dirais oui !<br> La Mamam des Femmes !</p>
+            <div class="hearts-success">❤️💕💖💗💓</div>
+        </div>
+    </div>
+
+    <script>
+        let noClickCount = 0;
+        const yesBtn = document.getElementById('yesBtn');
+        const noBtn = document.getElementById('noBtn');
+        const message = document.getElementById('message');
+        const buttonsContainer = document.getElementById('buttonsContainer');
+        const questionSection = document.getElementById('questionSection');
+        const successSection = document.getElementById('successSection');
+        const mainGif = document.getElementById('mainGif');
+        const questionText = document.getElementById('questionText');
+
+        const messages = [
+            "Es-tu sûre ?",
+            "Vraiment sûre ?",
+            "Réfléchis encore...",
+            "Prends ton temps 🤍",,
+            "Allez, s'il te plaît !",
+            "Juste un petit oui ?",
+            "Je t'en supplie !",
+            "C'est ton dernier mot ?",
+            "Tu me brises le cœur...",
+            "Bon, le bouton 'Non' devient vraiment petit..."
+        ];
+
+        // Transitions aléatoires
+        const transitions = [
+            'all 0.4s cubic-bezier(0.68, -0.55, 0.265, 1.55)',
+            'all 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275)',
+            'all 0.3s cubic-bezier(0.39, 0.575, 0.565, 1)',
+            'all 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94)',
+            'all 0.5s cubic-bezier(0.68, -0.6, 0.32, 1.6)'
+        ];
+
+        // Appliquer une transition aléatoire
+        function applyRandomTransition(element) {
+            const randomTransition = transitions[Math.floor(Math.random() * transitions.length)];
+            element.style.transition = randomTransition;
+        }
+
+        // Créer des confettis minimalistes
+        function createConfetti(x, y) {
+            const symbols = ['●', '■', '▲', '♥', '★'];
+            const colors = ['#000000', '#333333', '#666666', '#999999'];
+            
+            for (let i = 0; i < 25; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'firework';
+                confetti.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+                confetti.style.left = x + 'px';
+                confetti.style.top = y + 'px';
+                confetti.style.color = colors[Math.floor(Math.random() * colors.length)];
+                
+                const angle = (Math.PI * 2 * i) / 25;
+                const velocity = 80 + Math.random() * 120;
+                const tx = Math.cos(angle) * velocity;
+                const ty = Math.sin(angle) * velocity;
+                
+                confetti.style.setProperty('--tx', tx + 'px');
+                confetti.style.setProperty('--ty', ty + 'px');
+                confetti.style.animation = 'explode 1.2s ease-out forwards';
+                
+                document.body.appendChild(confetti);
+                
+                setTimeout(() => confetti.remove(), 1200);
+            }
+        }
+
+        yesBtn.addEventListener('click', function() {
+            // Créer plusieurs vagues de confettis
+            for (let i = 0; i < 4; i++) {
+                setTimeout(() => {
+                    createConfetti(
+                        Math.random() * window.innerWidth,
+                        Math.random() * window.innerHeight
+                    );
+                }, i * 250);
+            }
+            
+            questionSection.style.display = 'none';
+            successSection.style.display = 'block';
+        });
+
+        noBtn.addEventListener('click', function() {
+            noClickCount++;
+            
+            // Changer le texte de la question après le premier "non"
+            if (noClickCount === 1) {
+                questionText.textContent = messages[0];
+            } else if (noClickCount <= messages.length) {
+                questionText.textContent = messages[noClickCount - 1];
+            }
+
+            // Animation du texte
+            questionText.style.animation = 'none';
+            setTimeout(() => questionText.style.animation = 'fadeInMessage 0.5s ease', 10);
+
+            // Appliquer des transitions aléatoires
+            applyRandomTransition(noBtn);
+            applyRandomTransition(yesBtn);
+
+            // Réduire le bouton "Non" et agrandir le bouton "Oui"
+            const noScale = Math.max(0.3, 1 - (noClickCount * 0.15));
+            const yesScale = 1 + (noClickCount * 0.2);
+            
+            noBtn.style.transform = `scale(${noScale})`;
+            yesBtn.style.transform = `scale(${yesScale})`;
+
+            // Parfois échanger les positions des boutons avec transition
+            if (noClickCount % 3 === 0 && noClickCount < 9) {
+                applyRandomTransition(buttonsContainer);
+                setTimeout(() => {
+                    if (buttonsContainer.firstElementChild === yesBtn) {
+                        buttonsContainer.appendChild(yesBtn);
+                    } else {
+                        buttonsContainer.insertBefore(yesBtn, noBtn);
+                    }
+                }, 50);
+            }
+
+            // Ajouter une rotation aléatoire occasionnellement
+            if (noClickCount % 2 === 0) {
+                const rotation = (Math.random() - 0.5) * 10;
+                noBtn.style.transform = `scale(${noScale}) rotate(${rotation}deg)`;
+            }
+
+            // Après 10 clics, faire disparaître le bouton "Non"
+            if (noClickCount >= 10) {
+                noBtn.style.opacity = '0';
+                noBtn.style.pointerEvents = 'none';
+                noBtn.style.display = 'none'; // Complètement masquer le bouton
+                questionText.textContent = "Bon... il ne reste plus qu'une option !";
+                
+                // Faire prendre toute la largeur au bouton Oui
+                yesBtn.style.transform = 'scale(1)';
+                yesBtn.style.width = '100%';
+                yesBtn.style.maxWidth = '600px';
+                yesBtn.style.padding = '20px 60px';
+                yesBtn.style.fontSize = '1.4rem';
+            }
+        });
+    </script>
+</body>
+</html>
